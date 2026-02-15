@@ -2,7 +2,7 @@ import 'package:flow/model/board.dart';
 import 'package:flow/model/team.dart';
 import 'package:flow/model/team_members.dart';
 import 'package:flow/utils/main_controller.dart';
-import 'package:flow/utils/singelton/user_service.dart';
+import 'package:flow/utils/user_service.dart';
 import 'package:get/get.dart';
 
 class CheckAccess {

@@ -11,7 +11,7 @@ import 'package:flow/utils/async_queue.dart';
 import 'package:flow/utils/date_convertor.dart';
 import 'package:flow/utils/main_controller.dart';
 import 'package:flow/utils/message_controller.dart';
-import 'package:flow/utils/singelton/user_service.dart';
+import 'package:flow/utils/user_service.dart';
 import 'package:flow/utils/width_a_height_context.dart';
 import 'package:flow/widget/card_screen/editable_message_bubble.dart';
 import 'package:flow/widget/card_screen/new_message_input.dart';

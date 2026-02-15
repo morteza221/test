@@ -1,5 +1,5 @@
 import 'package:flow/utils/main_controller.dart';
-import 'package:flow/utils/singelton/board_observer.dart';
+import 'package:flow/utils/board_observer.dart';
 import 'package:flow/utils/width_a_height_context.dart';
 import 'package:flow/widget/common/app_header.dart';
 import 'package:flow/widget/common/scrollbar_side.dart';

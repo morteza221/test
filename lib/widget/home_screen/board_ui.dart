@@ -7,7 +7,7 @@ import 'package:flow/theme/theme_helper.dart';
 import 'package:flow/utils/async_queue.dart';
 import 'package:flow/utils/background_decoration.dart';
 import 'package:flow/utils/main_controller.dart';
-import 'package:flow/utils/singelton/board_observer.dart';
+import 'package:flow/utils/board_observer.dart';
 import 'package:flow/widget/common/icon.dart';
 import 'package:flow/widget/common/text.dart';
 import 'package:flutter/material.dart';

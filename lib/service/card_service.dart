@@ -4,7 +4,7 @@ import 'dart:convert';
 import 'package:flow/config.dart';
 import 'package:flow/service/auth.dart';
 import 'package:flow/utils/dd.dart';
-import 'package:flow/utils/singelton/user_service.dart';
+import 'package:flow/utils/user_service.dart';
 import 'package:http/http.dart' as http;
 
 class CardService {

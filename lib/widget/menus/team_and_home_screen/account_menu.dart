@@ -1,7 +1,7 @@
 import 'package:flow/service/auth.dart';
 import 'package:flow/theme/theme.dart';
 import 'package:flow/theme/theme_helper.dart';
-import 'package:flow/utils/singelton/user_service.dart';
+import 'package:flow/utils/user_service.dart';
 import 'package:flow/widget/menus/common/style_menu.dart';
 import 'package:flow/widget/common/text_button.dart';
 import 'package:flow/widget/menus/team_and_home_screen/theme_menu.dart';

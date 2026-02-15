@@ -8,7 +8,7 @@ import 'package:flow/model/team.dart';
 import 'package:flow/theme/dark_color.dart';
 import 'package:flow/theme/light_color.dart';
 import 'package:flow/utils/check_access.dart';
-import 'package:flow/utils/singelton/board_observer.dart';
+import 'package:flow/utils/board_observer.dart';
 import 'package:flow/utils/async_queue.dart';
 import 'package:flow/service/board_service.dart';
 import 'package:flow/widget/common/btn.dart';

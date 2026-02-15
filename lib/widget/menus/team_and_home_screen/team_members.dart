@@ -5,7 +5,7 @@ import 'package:flow/utils/async_queue.dart';
 import 'package:flow/utils/check_access.dart';
 import 'package:flow/utils/dd.dart';
 import 'package:flow/utils/main_controller.dart';
-import 'package:flow/utils/singelton/user_service.dart';
+import 'package:flow/utils/user_service.dart';
 import 'package:flow/utils/width_a_height_context.dart';
 import 'package:flow/widget/common/icon.dart';
 import 'package:flow/widget/home_screen/member_team.dart';

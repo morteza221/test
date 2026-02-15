@@ -1,5 +1,5 @@
-// lib/data/local/hive_controller.dart
 import 'dart:async';
+import 'dart:convert';
 import 'package:flow/utils/hive_adapters.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:flow/model/team.dart';
@@ -28,7 +28,7 @@ class HiveController {
   late Box<CardMemberModel> cardMembersBox;
   late Box<ActivityModel> activitiesBox;
   late Box<BackgroundBoard> backgroundsBox;
-  late Box<Map<String, dynamic>> settingsBox;
+  late Box<dynamic> settingsBox; // تغییر به dynamic
 
   // Streamها برای GetX
   final _teamsStream = StreamController<List<TeamModel>>.broadcast();
@@ -61,7 +61,7 @@ class HiveController {
       cardMembersBox = await Hive.openBox<CardMemberModel>('card_members');
       activitiesBox = await Hive.openBox<ActivityModel>('activities');
       backgroundsBox = await Hive.openBox<BackgroundBoard>('backgrounds');
-      settingsBox = await Hive.openBox<Map<String, dynamic>>('settings');
+      settingsBox = await Hive.openBox<dynamic>('settings'); // تغییر به dynamic
 
       _initialized = true;
       _startWatchingBoxes();
@@ -342,66 +342,111 @@ class HiveController {
 
   // ==================== SETTINGS METHODS ====================
   Future<void> setSyncToken(int token) async {
-    final dynamic settings = settingsBox.get('settings');
-    
-    final Map<String, dynamic> newSettings = {};
-    
-    if (settings != null && settings is Map) {
-      settings.forEach((key, value) {
-        if (key is String) {
-          newSettings[key] = value;
-        } else if (key is int || key is double) {
-          newSettings[key.toString()] = value;
-        }
-      });
+    try {
+      final settings = _getSettingsMap();
+      settings['sync_token'] = token;
+      await settingsBox.put('settings', settings);
+    } catch (e) {
+      print('⚠️ Error saving sync token: $e');
+      await settingsBox.put('settings', {'sync_token': token});
     }
-    
-    newSettings['sync_token'] = token;
-    await settingsBox.put('settings', newSettings);
   }
 
   int getSyncToken() {
-    final dynamic settings = settingsBox.get('settings');
-    
-    if (settings != null && settings is Map) {
-      final token = settings['sync_token'];
-      if (token is int) return token;
-      if (token is String) return int.tryParse(token) ?? 0;
+    try {
+      final settings = settingsBox.get('settings');
+      if (settings != null) {
+        if (settings is Map) {
+          final token = settings['sync_token'];
+          if (token is int) return token;
+          if (token is String) return int.tryParse(token) ?? 0;
+        } else if (settings is int) {
+          return settings;
+        } else if (settings is String) {
+          return int.tryParse(settings) ?? 0;
+        }
+      }
+    } catch (e) {
+      print('⚠️ Error getting sync token: $e');
     }
     
     return 0;
   }
 
   Future<void> setCurrentTeam(int teamId) async {
-    final dynamic settings = settingsBox.get('settings');
-    
-    final Map<String, dynamic> newSettings = {};
-    
-    if (settings != null && settings is Map) {
-      settings.forEach((key, value) {
-        if (key is String) {
-          newSettings[key] = value;
-        } else if (key is int || key is double) {
-          newSettings[key.toString()] = value;
-        }
-      });
+    try {
+      final settings = _getSettingsMap();
+      settings['current_team_id'] = teamId;
+      await settingsBox.put('settings', settings);
+      print('✅ Current team saved: $teamId');
+    } catch (e) {
+      print('⚠️ Error saving current team: $e');
+      // روش جایگزین
+      await settingsBox.put('settings', {'current_team_id': teamId});
     }
-    
-    newSettings['current_team_id'] = teamId;
-    await settingsBox.put('settings', newSettings);
   }
 
   int? getCurrentTeam() {
-    final dynamic settings = settingsBox.get('settings');
-    
-    if (settings != null && settings is Map) {
-      final teamId = settings['current_team_id'];
-      if (teamId is int) return teamId;
-      if (teamId is String) return int.tryParse(teamId);
+    try {
+      final settings = settingsBox.get('settings');
+      if (settings != null) {
+        if (settings is Map) {
+          final teamId = settings['current_team_id'];
+          if (teamId is int) return teamId;
+          if (teamId is String) return int.tryParse(teamId);
+        } else if (settings is int) {
+          return settings;
+        } else if (settings is String) {
+          return int.tryParse(settings);
+        }
+      }
+    } catch (e) {
+      print('⚠️ Error getting current team: $e');
     }
     
     return null;
   }
+
+ Map<String, dynamic> _getSettingsMap() {
+  try {
+    final settings = settingsBox.get('settings');
+    if (settings != null) {
+      // اگر settings از نوع Map باشه
+      if (settings is Map) {
+        final Map<String, dynamic> result = {};
+        // تبدیل کلیدها به String
+        settings.forEach((key, value) {
+          final stringKey = key.toString();
+          result[stringKey] = value;
+        });
+        return result;
+      }
+      // اگر settings از نوع String باشه (مثلاً JSON)
+      else if (settings is String) {
+        try {
+          final decoded = jsonDecode(settings);
+          if (decoded is Map) {
+            final Map<String, dynamic> result = {};
+            decoded.forEach((key, value) {
+              result[key.toString()] = value;
+            });
+            return result;
+          }
+        } catch (e) {
+          print('⚠️ Error decoding settings JSON: $e');
+        }
+      }
+      // اگر settings از نوع int یا چیز دیگه باشه
+      else {
+        return {'value': settings};
+      }
+    }
+  } catch (e) {
+    print('⚠️ Error parsing settings map: $e');
+  }
+  
+  return {};
+}
 
   // ==================== HELPER METHODS ====================
   void _startWatchingBoxes() {

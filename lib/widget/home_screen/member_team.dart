@@ -1,7 +1,7 @@
 import 'package:flow/config.dart';
 import 'package:flow/model/team_members.dart';
 import 'package:flow/theme/theme_helper.dart';
-import 'package:flow/utils/singelton/user_service.dart';
+import 'package:flow/utils/user_service.dart';
 import 'package:flow/widget/common/custom_select.dart';
 import 'package:flow/widget/common/profile.dart';
 import 'package:flow/widget/common/text.dart';
