@@ -61,8 +61,6 @@ class CardWidget extends StatelessWidget {
             children: [
               _buildDateCard(context),
               SizedBox(width: 12),
-              _buildMessageCount(context),
-              SizedBox(width: 12),
             ],
           ),
         ],
@@ -76,6 +74,7 @@ class CardWidget extends StatelessWidget {
       text: card.title,
       maxLines: 2,
       overflow: TextOverflow.ellipsis,
+      textAlign: TextAlign.right,
     );
   }
 
@@ -138,27 +137,5 @@ class CardWidget extends StatelessWidget {
     );
   }
 
-  ///   تعداد پیام های کارت
-  Widget _buildMessageCount(context) {
-    final MessageController messageController = Get.find<MessageController>();
-    final countNewMessage = messageController.getNewMessagesCount(
-     card.id,
-    );
 
-    return countNewMessage != 0
-        ? 
-       
-         Row(
-            children: [
-              Icon(
-                Icons.message_rounded,
-                size: 12,
-                color: ThemeHelper.icon(context),
-              ),
-              SizedBox(width: 4),
-              MText(text: countNewMessage.toString(), fontSize: 12),
-            ],
-          )
-        : SizedBox.shrink();
-  }
 }
