@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 // urls and const strings
-const url = "http://localhost:8000/api";
-// const url = "https://api.maxximaa.com/api";
+// const url = "http://localhost:8000/api";
+const url = "https://api.maxximaa.com/api";
 const imageUrl = "https://api.maxximaa.com/storage/backgrounds";
 
 int totalPolling =7;

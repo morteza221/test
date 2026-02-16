@@ -81,8 +81,10 @@ class _CardMenuState extends State<CardMenu> {
     return Obx(() {
       CardModel? card = mainController.getCardById(widget.cardId);
       // ✅ تغییر: استفاده از متد جدید getListsWithCards
-      Map<ListModel, List<CardModel>> lists = mainController.getListsWithCards(widget.boardId);
-      
+      Map<ListModel, List<CardModel>> lists = mainController.getListsWithCards(
+        widget.boardId,
+      );
+
       List<MessageModel> messages = messageCtrl.getMessagesByCard(
         widget.cardId,
       );
@@ -233,10 +235,7 @@ class _CardMenuState extends State<CardMenu> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              _buildDate(card),
-              _buildMember(card),
-            ],
+            children: [_buildDate(card), _buildMember(card)],
           ),
           _buildDesc(card),
           SizedBox(height: 16),
@@ -484,7 +483,12 @@ class _CardMenuState extends State<CardMenu> {
           onTap: () => _activateTitleEdit(card),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6),
-            child: MText(text: card.title, fontSize: 18,overflow: TextOverflow.ellipsis,),
+            child: MText(
+              text: card.title,
+              fontSize: 18,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.right,
+            ),
           ),
         ),
       );
@@ -555,7 +559,8 @@ class _CardMenuState extends State<CardMenu> {
   }
 
   Widget _buildMember(CardModel card) {
-    final List<CardMemberModel> cardMembers = mainController.getCardMembersByCard(widget.cardId);
+    final List<CardMemberModel> cardMembers = mainController
+        .getCardMembersByCard(widget.cardId);
     if (cardMembers.isNotEmpty) {
       return Row(
         mainAxisAlignment: MainAxisAlignment.end,
@@ -609,7 +614,7 @@ class _CardMenuState extends State<CardMenu> {
 
   // date widget
   Widget _buildDate(CardModel card) {
-        final List<CardMemberModel> cardMembers = mainController
+    final List<CardMemberModel> cardMembers = mainController
         .getCardMembersByCard(widget.cardId);
     String dateText() {
       if (card.dueAt != null && card.startAt != null) {
@@ -653,7 +658,7 @@ class _CardMenuState extends State<CardMenu> {
 
     if (card.dueAt != null || card.startAt != null) {
       return Padding(
-        padding:  EdgeInsets.only(right:cardMembers.isNotEmpty? 16:0),
+        padding: EdgeInsets.only(right: cardMembers.isNotEmpty ? 16 : 0),
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(mSradius),
@@ -695,7 +700,10 @@ class _CardMenuState extends State<CardMenu> {
     }
     AsyncQueue.addToQueue(
       task: () async {
-        await CardService.edit(id: widget.cardId.toString(), title: newTitleCard);
+        await CardService.edit(
+          id: widget.cardId.toString(),
+          title: newTitleCard,
+        );
       },
     );
     setState(() => showTextFieldCard = false);
@@ -712,7 +720,10 @@ class _CardMenuState extends State<CardMenu> {
     bool isComplete = !card.isComplete;
     AsyncQueue.addToQueue(
       task: () async {
-        await CardService.edit(id: widget.cardId.toString(), isComplete: isComplete);
+        await CardService.edit(
+          id: widget.cardId.toString(),
+          isComplete: isComplete,
+        );
       },
     );
   }
@@ -781,56 +792,58 @@ class _CardMenuState extends State<CardMenu> {
     return screenWidth - 12;
   }
 
- int _handleCountMember(BuildContext context, int count, CardModel card) {
-  final screenWidth = widthContext(context);
+  int _handleCountMember(BuildContext context, int count, CardModel card) {
+    final screenWidth = widthContext(context);
 
-  double availableWidth;
-  
-  if (screenWidth < 640) {
-    // برای موبایل
-    final double menuWidth = screenWidth - 48; // کل عرض منو
-    final double innerPadding = 16.0 * 2; // پدینگ دو طرف
-    final double addIconWidth = 32.0; // عرض دکمه اضافه
-    final double dateBoxWidth = (card.dueAt != null || card.startAt != null) 
-        ? 175 + 16 // عرض تاریخ + فاصله سمت چپ
-        : 0;
-    
-    availableWidth = menuWidth - innerPadding - addIconWidth - dateBoxWidth;
-  } else {
-    // برای دسکتاپ (عرض منو 600)
-    final double menuWidth = 600.0;
-    final double innerPadding = 16.0 * 2; // پدینگ دو طرف
-    final double addIconWidth = 32.0; // عرض دکمه اضافه
-    final double dateBoxWidth = (card.dueAt != null || card.startAt != null) 
-        ? 175 + 16 // عرض تاریخ + فاصله سمت چپ
-        : 0;
-    
-    availableWidth = menuWidth - innerPadding - addIconWidth - dateBoxWidth;
-  }
+    double availableWidth;
 
-  const double profileItemWidth = 32.0; // عرض هر پروفایل
-  const double spacing = 4.0; // فاصله بین پروفایل‌ها
+    if (screenWidth < 640) {
+      // برای موبایل
+      final double menuWidth = screenWidth - 48; // کل عرض منو
+      final double innerPadding = 16.0 * 2; // پدینگ دو طرف
+      final double addIconWidth = 32.0; // عرض دکمه اضافه
+      final double dateBoxWidth = (card.dueAt != null || card.startAt != null)
+          ? 175 +
+                16 // عرض تاریخ + فاصله سمت چپ
+          : 0;
 
-  // محاسبه تعداد پروفایل‌هایی که جا می‌شوند
-  int maxVisible = 0;
-  double currentWidth = 0;
-  
-  for (int i = 0; i < count; i++) {
-    currentWidth += profileItemWidth;
-    if (i > 0) currentWidth += spacing; // بعد از اولین آیتم فاصله اضافه کن
-    
-    if (currentWidth <= availableWidth) {
-      maxVisible = i + 1;
+      availableWidth = menuWidth - innerPadding - addIconWidth - dateBoxWidth;
     } else {
-      break;
-    }
-  }
+      // برای دسکتاپ (عرض منو 600)
+      final double menuWidth = 600.0;
+      final double innerPadding = 16.0 * 2; // پدینگ دو طرف
+      final double addIconWidth = 32.0; // عرض دکمه اضافه
+      final double dateBoxWidth = (card.dueAt != null || card.startAt != null)
+          ? 175 +
+                16 // عرض تاریخ + فاصله سمت چپ
+          : 0;
 
-  // حداقل 2 نفر و حداکثر 7 نفر نشان بده
-  maxVisible = maxVisible.clamp(0, 7);
-  
-  return maxVisible;
-}
+      availableWidth = menuWidth - innerPadding - addIconWidth - dateBoxWidth;
+    }
+
+    const double profileItemWidth = 32.0; // عرض هر پروفایل
+    const double spacing = 4.0; // فاصله بین پروفایل‌ها
+
+    // محاسبه تعداد پروفایل‌هایی که جا می‌شوند
+    int maxVisible = 0;
+    double currentWidth = 0;
+
+    for (int i = 0; i < count; i++) {
+      currentWidth += profileItemWidth;
+      if (i > 0) currentWidth += spacing; // بعد از اولین آیتم فاصله اضافه کن
+
+      if (currentWidth <= availableWidth) {
+        maxVisible = i + 1;
+      } else {
+        break;
+      }
+    }
+
+    // حداقل 2 نفر و حداکثر 7 نفر نشان بده
+    maxVisible = maxVisible.clamp(0, 7);
+
+    return maxVisible;
+  }
 
   bool _shouldShowDate(List<MessageModel> messages, int index) {
     if (index == 0) return true;

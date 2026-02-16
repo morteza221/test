@@ -50,15 +50,6 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      getPages: [
-        // ... مسیرهای دیگه
-        GetPage(
-          name: '/BoardScreen',
-          page: () => BoardScreen(
-            board: Get.arguments, // دریافت از arguments
-          ),
-        ),
-      ],
       theme: _buildLightTheme(),
       darkTheme: _buildDarkTheme(),
       themeMode: themeController.themeMode.value,
